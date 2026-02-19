@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "exportedAt": "2026-02-19T14:26:42.897397",
+  "sources": [
+    {
+      "id": "jlg-1055-oem",
+      "manufacturer": "JLG",
+      "model": "1055",
+      "sourceType": "OEM PDF",
+      "docName": "JLG 1055 OEM Load Chart (PDF)",
+      "page": "N/A",
+      "revision": "N/A"
+    },
+    {
+      "id": "jlg-1255-oem",
+      "manufacturer": "JLG",
+      "model": "1255",
+      "sourceType": "OEM PDF",
+      "docName": "JLG 1255 OEM Load Chart (PDF)",
+      "page": "N/A",
+      "revision": "N/A"
+    },
+    {
+      "id": "genie-1056-oem",
+      "manufacturer": "Genie",
+      "model": "GTH-1056",
+      "sourceType": "OEM PDF",
+      "docName": "Genie GTH-1056 OEM Load Chart (PDF)",
+      "page": "N/A",
+      "revision": "N/A"
+    },
+    {
+      "id": "genie-1256-oem",
+      "manufacturer": "Genie",
+      "model": "GTH-1256",
+      "sourceType": "OEM PDF",
+      "docName": "Genie GTH-1256 OEM Load Chart (PDF)",
+      "page": "N/A",
+      "revision": "N/A"
+    },
+    {
+      "id": "xtreme-1055-oem",
+      "manufacturer": "Xtreme",
+      "model": "1055",
+      "sourceType": "OEM Manual",
+      "docName": "Xtreme 1055 OEM Operator Manual",
+      "page": "TBD",
+      "revision": "TBD"
+    },
+    {
+      "id": "xtreme-1255-oem",
+      "manufacturer": "Xtreme",
+      "model": "1255",
+      "sourceType": "OEM Manual",
+      "docName": "Xtreme 1255 OEM Operator Manual",
+      "page": "TBD",
+      "revision": "TBD"
+    }
+  ],
+  "chartPoints": [
+    {
+      "modelKey": "Genie 1056",
+      "mode": "Stabilizers UP",
+      "attachment": "Forks (standard)",
+      "reachFt": 0,
+      "heightFt": 0,
+      "capacityLb": 10000,
+      "sourceId": "genie-1056-oem",
+      "note": "Placeholder"
+    },
+    {
+      "modelKey": "Genie 1056",
+      "mode": "Stabilizers UP",
+      "attachment": "Forks (standard)",
+      "reachFt": 0,
+      "heightFt": 56,
+      "capacityLb": 8000,
+      "sourceId": "genie-1056-oem",
+      "note": "Placeholder"
+    },
+    {
+      "modelKey": "Genie 1056",
+      "mode": "Stabilizers UP",
+      "attachment": "Forks (standard)",
+      "reachFt": 42,
+      "heightFt": 0,
+      "capacityLb": 4000,
+      "sourceId": "genie-1056-oem",
+      "note": "Placeholder"
+    },
+    {
+      "modelKey": "JLG 1055",
+      "mode": "Frame leveling",
+      "attachment": "Forks (standard)",
+      "reachFt": 0,
+      "heightFt": 0,
+      "capacityLb": 10000,
+      "sourceId": "jlg-1055-oem",
+      "note": "Placeholder"
+    },
+    {
+      "modelKey": "JLG 1255",
+      "mode": "Frame leveling",
+      "attachment": "Forks (standard)",
+      "reachFt": 0,
+      "heightFt": 0,
+      "capacityLb": 12000,
+      "sourceId": "jlg-1255-oem",
+      "note": "Placeholder"
+    },
+    {
+      "modelKey": "Genie 1256",
+      "mode": "Stabilizers UP",
+      "attachment": "Forks (standard)",
+      "reachFt": 0,
+      "heightFt": 0,
+      "capacityLb": 12000,
+      "sourceId": "genie-1256-oem",
+      "note": "Placeholder"
+    },
+    {
+      "modelKey": "Xtreme 1055",
+      "mode": "No Stabilizers",
+      "attachment": "Forks (standard)",
+      "reachFt": 0,
+      "heightFt": 0,
+      "capacityLb": 10000,
+      "sourceId": "xtreme-1055-oem",
+      "note": "Placeholder"
+    },
+    {
+      "modelKey": "Xtreme 1255",
+      "mode": "No Stabilizers",
+      "attachment": "Forks (standard)",
+      "reachFt": 0,
+      "heightFt": 0,
+      "capacityLb": 12000,
+      "sourceId": "xtreme-1255-oem",
+      "note": "Placeholder"
+    }
+  ]
+}

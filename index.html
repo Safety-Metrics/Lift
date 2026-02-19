@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cooper Steel | Telehandler Lift Planner (MVP)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">CS</div>
+      <div class="titleblock">
+        <div class="title">Telehandler Lift Planner (MVP)</div>
+        <div class="subtitle">Conservative “nearest-lower-safe” chart lookup • Planning aid</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnAdmin" class="btn secondary">Admin</button>
+      <button id="btnExport" class="btn secondary">Export / Print</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Lift Inputs</h2>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Manufacturer</label>
+          <input id="manufacturer" type="text" readonly />
+        </div>
+
+        <div class="field">
+          <label>Model</label>
+          <select id="model"></select>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Mode</label>
+          <select id="mode"></select>
+        </div>
+
+        <div class="field">
+          <label>Attachment</label>
+          <input id="attachment" type="text" value="Forks (standard)" readonly />
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="field">
+        <div class="labelrow">
+          <label>Forward Reach (ft)</label>
+          <span class="badge" id="reachBadge">15.0</span>
+        </div>
+        <input id="reach" type="range" min="0" max="60" step="0.5" value="15" />
+      </div>
+
+      <div class="field">
+        <div class="labelrow">
+          <label>Pick Height (ft)</label>
+          <span class="badge" id="heightBadge">20.0</span>
+        </div>
+        <input id="height" type="range" min="0" max="70" step="0.5" value="20" />
+      </div>
+
+      <hr />
+
+      <div class="grid2">
+        <div class="field">
+          <label>Load (lb)</label>
+          <input id="load" type="text" placeholder="e.g., 3800" />
+        </div>
+        <div class="field">
+          <label>Rigging (lb)</label>
+          <input id="rigging" type="text" placeholder="e.g., 250" />
+        </div>
+        <div class="field">
+          <label>Spreader (lb)</label>
+          <input id="spreader" type="text" placeholder="e.g., 180" />
+        </div>
+        <div class="field">
+          <label>Other (lb)</label>
+          <input id="other" type="text" placeholder="e.g., 120" />
+        </div>
+      </div>
+
+      <div class="totalbox">
+        <div class="totalrow">
+          <div class="total-label">Total Load</div>
+          <div class="total-value" id="totalLoad">0 lb</div>
+        </div>
+        <div class="muted">(Load + rigging + spreader + other)</div>
+      </div>
+
+      <section id="adminPanel" class="admin hidden">
+        <h3>Admin: Chart Database</h3>
+        <p class="muted">
+          Paste chart table points for the <b>currently selected</b> Model + Mode.
+          CSV header must be exactly: <code>reach_ft,height_ft,capacity_lb</code>
+        </p>
+
+        <div class="grid2">
+          <div class="field">
+            <label>Source Doc Name</label>
+            <input id="srcDoc" type="text" placeholder="e.g., Genie GTH-1056 Load Chart PDF" />
+          </div>
+          <div class="field">
+            <label>Page</label>
+            <input id="srcPage" type="text" placeholder="e.g., 7" />
+          </div>
+          <div class="field">
+            <label>Revision</label>
+            <input id="srcRev" type="text" placeholder="optional" />
+          </div>
+
+          <div class="field">
+            <label>DB JSON</label>
+            <div class="row">
+              <button id="btnDownloadDb" class="btn secondary">Download</button>
+              <label class="btn secondary filebtn">
+                Load
+                <input id="fileLoadDb" type="file" accept="application/json" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Paste CSV</label>
+          <textarea id="csv" rows="8">reach_ft,height_ft,capacity_lb
+</textarea>
+          <div class="row">
+            <button id="btnImportCsv" class="btn">Import CSV → DB</button>
+            <button id="btnClearCsv" class="btn secondary">Clear</button>
+          </div>
+          <div id="adminMsg" class="adminmsg"></div>
+        </div>
+
+        <div class="statusbox">
+          <div><b>Current DB</b></div>
+          <div>Sources: <span id="dbSourcesCount">0</span></div>
+          <div>Chart points: <span id="dbPointsCount">0</span></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel">
+      <h2>Result</h2>
+
+      <div class="statuswrap">
+        <div id="statusIcon" class="statusicon bad">!</div>
+        <div>
+          <div id="statusLabel" class="statuslabel bad">PROHIBITED – Enter total load</div>
+          <div class="muted">Nearest-lower-safe lookup: reach ≥ requested AND height ≥ requested</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="cardbox">
+          <div class="muted">Rated Capacity</div>
+          <div class="big" id="ratedCapacity">—</div>
+        </div>
+        <div class="cardbox">
+          <div class="muted">Margin</div>
+          <div class="big" id="margin">—</div>
+        </div>
+      </div>
+
+      <div class="cardbox">
+        <div class="muted">Lookup Point Used</div>
+        <div id="lookupPoint" class="mid">—</div>
+        <div id="lookupSource" class="muted mt6"></div>
+      </div>
+
+      <div class="warn">
+        ⚠️ Planning aid only. Field crews must verify the OEM load chart for the exact machine & configuration.
+      </div>
+
+      <hr />
+
+      <h2>3D View</h2>
+      <div class="canvaswrap">
+        <canvas id="scene"></canvas>
+        <div class="canvasnote muted">MVP 3D is schematic (not exact kinematics). Phase 2 can support drag-to-set pick point.</div>
+      </div>
+
+      <hr />
+
+      <h2>What you do with this</h2>
+      <ol class="howto">
+        <li>Select the machine model + mode.</li>
+        <li>Set reach/height (or later: drag the pick point).</li>
+        <li>Enter <b>every</b> weight: load + rigging + spreader + “other.”</li>
+        <li>Read the result (Authorized / Prohibited) and cite the chart point used.</li>
+        <li>Admin: paste OEM chart points into DB once (then it works everywhere).</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="muted">© Cooper Steel • Lift Planner MVP • Generated 2026-02-19</div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
